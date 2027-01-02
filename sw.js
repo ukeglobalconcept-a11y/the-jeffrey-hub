@@ -1,19 +1,19 @@
 /* The Jeffrey Hub — Service Worker for Fast Repeat Loads & Offline App Shell */
-const CACHE_NAME = "jeffrey-hub-v4";
+const CACHE_NAME = "jeffrey-hub-v5";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css?v=4",
-  "./script.js?v=4",
+  "./styles.css?v=5",
+  "./script.js?v=5",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
   "./assets/hero_chippings.jpg",
-  "./assets/truck_10_tons.jpg",
+  "./assets/real_10_ton_911.jpg",
   "./assets/real_tarped_blue.jpg",
   "./assets/truck_30_tons.jpg",
-  "./assets/truck_40_tons.jpg"
+  "./assets/real_trailer_heaped.jpg"
 ];
 
 self.addEventListener("install", (event) => {
