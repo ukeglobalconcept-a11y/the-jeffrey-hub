@@ -1,10 +1,10 @@
 /* The Jeffrey Hub — Service Worker for Fast Repeat Loads & Offline App Shell */
-const CACHE_NAME = "jeffrey-hub-v3";
+const CACHE_NAME = "jeffrey-hub-v4";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./script.js",
+  "./styles.css?v=4",
+  "./script.js?v=4",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -37,13 +37,21 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML so price/content updates show right away; cache-first for static assets
-  if (event.request.mode === "navigate" || event.request.headers.get("accept")?.includes("text/html")) {
+  // Network-first for HTML, CSS, and JS so updates appear immediately; cache-first for images/icons
+  const isDocOrCode =
+    event.request.mode === "navigate" ||
+    event.request.headers.get("accept")?.includes("text/html") ||
+    url.pathname.endsWith(".css") ||
+    url.pathname.endsWith(".js");
+
+  if (isDocOrCode) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
           return res;
         })
         .catch(() => caches.match(event.request).then((m) => m || caches.match("./index.html")))
