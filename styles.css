@@ -1385,6 +1385,15 @@ textarea {
   transform: scale(1.03);
 }
 
+.truck-media.fit-wide {
+  background: linear-gradient(180deg, #fafaf8 0%, #eae6db 100%);
+}
+
+.truck-media.fit-wide img {
+  object-fit: contain;
+  object-position: center center;
+}
+
 .truck-ton-badge {
   position: absolute;
   left: 14px;

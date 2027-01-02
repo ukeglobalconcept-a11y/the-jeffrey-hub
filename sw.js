@@ -1,5 +1,5 @@
 /* The Jeffrey Hub — Service Worker for Fast Repeat Loads & Offline App Shell */
-const CACHE_NAME = "jeffrey-hub-v2";
+const CACHE_NAME = "jeffrey-hub-v3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -11,7 +11,7 @@ const PRECACHE_URLS = [
   "./icons/apple-touch-icon.png",
   "./assets/hero_chippings.jpg",
   "./assets/truck_10_tons.jpg",
-  "./assets/truck_20_tons.jpg",
+  "./assets/real_tarped_blue.jpg",
   "./assets/truck_30_tons.jpg",
   "./assets/truck_40_tons.jpg"
 ];
