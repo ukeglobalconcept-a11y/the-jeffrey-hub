@@ -14,6 +14,12 @@
     content="Order clean granite chippings per ton directly from Ebonyi State: Stone dust ₦5,500, 3/8&quot; ₦15,000, 1/2&quot; / 3/4&quot; / 1&quot; &amp; hardcore ₦17,000. Call or WhatsApp 08069812505."
   />
   <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#16181c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Jeffrey Hub" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link
     rel="icon"
     type="image/svg+xml"
@@ -43,14 +49,17 @@
 
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#aggregates">Prices</a>
+        <a href="#trucks">Trucks</a>
         <a href="#gallery">Gallery</a>
-        <a href="#why-us">Why Us</a>
         <a href="#calculator">Estimator</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="btn btn-install btn-sm" data-install-app id="header-install-btn">
+          Install App
+        </button>
         <a href="tel:+2348069812505" class="btn btn-dark btn-sm tabular" id="header-call-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -76,12 +85,15 @@
 
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
       <a href="#aggregates">Aggregates &amp; Prices</a>
+      <a href="#trucks">Truck Sizes (10, 20, 30 &amp; 40 Tons)</a>
       <a href="#gallery">Real Quarry &amp; Fleet Gallery</a>
       <a href="#why-us">Why The Jeffrey Hub</a>
       <a href="#calculator">Price Estimator &amp; Order</a>
-      <a href="#how-it-works">How Ordering Works</a>
       <a href="#faq">Common Questions</a>
       <a href="#contact">Contact — 0806 981 2505</a>
+      <button type="button" class="btn btn-primary btn-sm btn-full" data-install-app id="mobile-install-btn" style="margin-top:12px;">
+        Install Phone App (Free)
+      </button>
     </nav>
   </header>
 
@@ -447,8 +459,194 @@
       </div>
     </section>
 
+    <!-- Truck Sizes & Load Capacity Showcase -->
+    <section class="section section-surface" id="trucks">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Exact Delivery Size</p>
+            <h2 class="section-title">Choose Your Truck Size (10 &ndash; 40 Tons)</h2>
+            <p class="section-desc">
+              See the exact truck size that delivers your load before you order. Every truck leaves loaded full and checked on the weighbridge. Tap any photo to enlarge.
+            </p>
+          </div>
+          <a href="#calculator" class="btn btn-outline-dark btn-sm">Estimate Your Tons &rarr;</a>
+        </div>
+
+        <div class="truck-grid">
+          <!-- 10 Tons -->
+          <article class="truck-card">
+            <button
+              type="button"
+              class="truck-media"
+              data-lightbox-src="assets/truck_10_tons.jpg"
+              data-lightbox-caption="10 Tons Tipper (6-tyre single-axle truck) heaped full with granite chippings"
+            >
+              <img
+                src="assets/truck_10_tons.jpg"
+                alt="Compact 6-tyre white and blue tipper dump truck loaded full with 10 tons of granite chippings"
+                loading="lazy"
+              />
+              <span class="truck-ton-badge tabular">10 Tons</span>
+              <span class="truck-axle-tag">6-Tyre &bull; Single Axle</span>
+            </button>
+            <div class="truck-body">
+              <h3 class="truck-title">10-Ton Tipper Truck</h3>
+              <p class="truck-sub">Best for tight streets, compound gates, small slabs, paving repairs, and block moulding.</p>
+              <div class="truck-cost-list tabular">
+                <div class="truck-cost-row"><span>Stone Dust (₦5,500/t)</span><strong>₦55,000</strong></div>
+                <div class="truck-cost-row"><span>3/8&quot; Chippings (₦15,000/t)</span><strong>₦150,000</strong></div>
+                <div class="truck-cost-row"><span>1/2&quot;, 3/4&quot;, 1&quot; &amp; Hardcore</span><strong>₦170,000</strong></div>
+              </div>
+              <div class="truck-footer">
+                <a
+                  href="https://wa.me/2348069812505?text=Hello%20The%20Jeffrey%20Hub%2C%20I%20want%20to%20order%20a%2010-Ton%20Tipper%20(6-tyre)%20load%20of%20chippings.%20Please%20confirm%20haulage."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-whatsapp btn-sm"
+                  id="order-truck-10"
+                >
+                  Order 10 Tons
+                </a>
+                <button type="button" class="btn btn-outline-dark btn-sm" data-select-load="10 Tons Tipper" id="select-truck-10">
+                  Select
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 20 Tons -->
+          <article class="truck-card">
+            <button
+              type="button"
+              class="truck-media"
+              data-lightbox-src="assets/truck_20_tons.jpg"
+              data-lightbox-caption="20 Tons Tipper (10-tyre tandem dump truck) heaped full with granite chippings"
+            >
+              <img
+                src="assets/truck_20_tons.jpg"
+                alt="Medium 10-tyre yellow and grey tandem dump truck loaded full with 20 tons of granite chippings"
+                loading="lazy"
+              />
+              <span class="truck-ton-badge tabular">20 Tons</span>
+              <span class="truck-axle-tag">10-Tyre &bull; Tandem</span>
+            </button>
+            <div class="truck-body">
+              <h3 class="truck-title">20-Ton Tipper Truck</h3>
+              <p class="truck-sub">Most popular size for house foundations, decking, interlocking compounds, and drainage.</p>
+              <div class="truck-cost-list tabular">
+                <div class="truck-cost-row"><span>Stone Dust (₦5,500/t)</span><strong>₦110,000</strong></div>
+                <div class="truck-cost-row"><span>3/8&quot; Chippings (₦15,000/t)</span><strong>₦300,000</strong></div>
+                <div class="truck-cost-row"><span>1/2&quot;, 3/4&quot;, 1&quot; &amp; Hardcore</span><strong>₦340,000</strong></div>
+              </div>
+              <div class="truck-footer">
+                <a
+                  href="https://wa.me/2348069812505?text=Hello%20The%20Jeffrey%20Hub%2C%20I%20want%20to%20order%20a%2020-Ton%20Tipper%20(10-tyre)%20load%20of%20chippings.%20Please%20confirm%20haulage."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-whatsapp btn-sm"
+                  id="order-truck-20"
+                >
+                  Order 20 Tons
+                </a>
+                <button type="button" class="btn btn-outline-dark btn-sm" data-select-load="20 Tons Tipper" id="select-truck-20">
+                  Select
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 30 Tons -->
+          <article class="truck-card">
+            <button
+              type="button"
+              class="truck-media"
+              data-lightbox-src="assets/truck_30_tons.jpg"
+              data-lightbox-caption="30 Tons Tipper (12-tyre heavy dump truck) heaped full with granite chippings"
+            >
+              <img
+                src="assets/truck_30_tons.jpg"
+                alt="Heavy-duty 12-tyre white and red dump truck loaded full with 30 tons of granite chippings"
+                loading="lazy"
+              />
+              <span class="truck-ton-badge tabular">30 Tons</span>
+              <span class="truck-axle-tag">12-Tyre &bull; Heavy Dump</span>
+            </button>
+            <div class="truck-body">
+              <h3 class="truck-title">30-Ton Heavy Dump Truck</h3>
+              <p class="truck-sub">Great for large building projects, commercial floors, estates, and local road construction.</p>
+              <div class="truck-cost-list tabular">
+                <div class="truck-cost-row"><span>Stone Dust (₦5,500/t)</span><strong>₦165,000</strong></div>
+                <div class="truck-cost-row"><span>3/8&quot; Chippings (₦15,000/t)</span><strong>₦450,000</strong></div>
+                <div class="truck-cost-row"><span>1/2&quot;, 3/4&quot;, 1&quot; &amp; Hardcore</span><strong>₦510,000</strong></div>
+              </div>
+              <div class="truck-footer">
+                <a
+                  href="https://wa.me/2348069812505?text=Hello%20The%20Jeffrey%20Hub%2C%20I%20want%20to%20order%20a%2030-Ton%20Tipper%20(12-tyre)%20load%20of%20chippings.%20Please%20confirm%20haulage."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-whatsapp btn-sm"
+                  id="order-truck-30"
+                >
+                  Order 30 Tons
+                </a>
+                <button type="button" class="btn btn-outline-dark btn-sm" data-select-load="30 Tons Tipper" id="select-truck-30">
+                  Select
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 40 Tons -->
+          <article class="truck-card">
+            <button
+              type="button"
+              class="truck-media"
+              data-lightbox-src="assets/truck_40_tons.jpg"
+              data-lightbox-caption="40 Tons Articulated Tipper Trailer heaped full with granite chippings"
+            >
+              <img
+                src="assets/truck_40_tons.jpg"
+                alt="Blue articulated semi-trailer tipper truck loaded full with 40 tons of granite chippings"
+                loading="lazy"
+              />
+              <span class="truck-ton-badge tabular">40 Tons</span>
+              <span class="truck-axle-tag">Articulated Trailer</span>
+            </button>
+            <div class="truck-body">
+              <h3 class="truck-title">40-Ton Articulated Trailer</h3>
+              <p class="truck-sub">Built for bulk orders, major roadworks, and long-haul Ebonyi &rarr; Enugu / Anambra sites (needs wide road access).</p>
+              <div class="truck-cost-list tabular">
+                <div class="truck-cost-row"><span>Stone Dust (₦5,500/t)</span><strong>₦220,000</strong></div>
+                <div class="truck-cost-row"><span>3/8&quot; Chippings (₦15,000/t)</span><strong>₦600,000</strong></div>
+                <div class="truck-cost-row"><span>1/2&quot;, 3/4&quot;, 1&quot; &amp; Hardcore</span><strong>₦680,000</strong></div>
+              </div>
+              <div class="truck-footer">
+                <a
+                  href="https://wa.me/2348069812505?text=Hello%20The%20Jeffrey%20Hub%2C%20I%20want%20to%20order%20a%2040-Ton%20Articulated%20Trailer%20load%20of%20chippings.%20Please%20confirm%20haulage."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-whatsapp btn-sm"
+                  id="order-truck-40"
+                >
+                  Order 40 Tons
+                </a>
+                <button type="button" class="btn btn-outline-dark btn-sm" data-select-load="40 Tons Trailer" id="select-truck-40">
+                  Select
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="truck-note">
+          Prices listed above show material cost only (before haulage). Photos illustrate typical truck size and full heaped load; truck colour or body style may vary on dispatch. See real yard &amp; truck photos below.
+        </p>
+      </div>
+    </section>
+
     <!-- Real Quarry, Loading & Delivery Fleet Gallery -->
-    <section class="section section-surface" id="gallery">
+    <section class="section" id="gallery">
       <div class="container">
         <div class="section-head">
           <div>
@@ -600,7 +798,7 @@
     </section>
 
     <!-- Why Builders Choose Us -->
-    <section class="section" id="why-us">
+    <section class="section section-surface" id="why-us">
       <div class="container split-grid">
         <div>
           <p class="section-kicker">Why The Jeffrey Hub</p>
@@ -647,7 +845,7 @@
             <div class="commitment-num tabular">02</div>
             <div>
               <h3>Honest Full-Ton Loads</h3>
-              <p>Verified weighbridge loading means you receive the exact tonnage you pay for—whether a 10-ton tipper or a 30-ton trailer.</p>
+              <p>Verified weighbridge loading means you receive the exact tonnage you pay for—whether a 10-ton tipper or a 40-ton trailer.</p>
             </div>
           </div>
           <div class="commitment-item">
@@ -669,7 +867,7 @@
     </section>
 
     <!-- Interactive Estimator & One-Click Order Form -->
-    <section class="section section-surface" id="calculator">
+    <section class="section" id="calculator">
       <div class="container">
         <div class="section-head">
           <div>
@@ -776,10 +974,10 @@
                 <div class="field">
                   <label for="quote-load">Tipper Load Size</label>
                   <select id="quote-load" required>
-                    <option value="10 Tons Tipper">10 Tons Tipper</option>
-                    <option value="15 Tons Tipper">15 Tons Tipper</option>
-                    <option value="20 Tons Tipper" selected>20 Tons Tipper</option>
-                    <option value="30 Tons Tipper">30 Tons Tipper</option>
+                    <option value="10 Tons Tipper">10 Tons Tipper (6-Tyre)</option>
+                    <option value="20 Tons Tipper" selected>20 Tons Tipper (10-Tyre)</option>
+                    <option value="30 Tons Tipper">30 Tons Tipper (12-Tyre)</option>
+                    <option value="40 Tons Trailer">40 Tons Trailer (Articulated)</option>
                     <option value="Multiple Trips">Multiple Trips</option>
                   </select>
                 </div>
@@ -850,7 +1048,7 @@
     </section>
 
     <!-- How Ordering Works -->
-    <section class="section" id="how-it-works">
+    <section class="section section-surface" id="how-it-works">
       <div class="container">
         <div class="section-head">
           <div>
@@ -862,8 +1060,8 @@
         <div class="steps-grid">
           <div class="step-card">
             <div class="step-index">Step 01</div>
-            <h3>Pick Grade &amp; Tonnage</h3>
-            <p>Choose stone dust (₦5,500/ton), 3/8&quot; (₦15,000/ton), or 1/2&quot;, 3/4&quot;, 1&quot; &amp; hardcore (₦17,000/ton) and select a 10t&ndash;30t load.</p>
+            <h3>Pick Grade &amp; Truck Size</h3>
+            <p>Choose stone dust (₦5,500/ton), 3/8&quot; (₦15,000/ton), or 1/2&quot;, 3/4&quot;, 1&quot; &amp; hardcore (₦17,000/ton) and pick a 10, 20, 30, or 40-ton truck.</p>
           </div>
           <div class="step-card">
             <div class="step-index">Step 02</div>
@@ -880,7 +1078,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section section-surface" id="faq">
+    <section class="section" id="faq">
       <div class="container">
         <div class="section-head">
           <div>
@@ -926,7 +1124,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
-              <p>Orders can be arranged in 10-ton, 15-ton, 20-ton, and 30-ton tipper loads, plus multiple scheduled trips for larger commercial or roadwork projects.</p>
+              <p>Orders can be arranged in <strong>10-ton</strong> (6-tyre), <strong>20-ton</strong> (10-tyre), <strong>30-ton</strong> (12-tyre), and <strong>40-ton</strong> (articulated trailer) loads, plus multiple scheduled trips for larger commercial or roadwork projects. See the <a href="#trucks" style="text-decoration:underline;font-weight:600;">Truck Sizes</a> section above for photos.</p>
             </div>
           </details>
 
@@ -936,7 +1134,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <div class="faq-answer">
-              <p>Make sure overhead wires, gate widths, and ground firmness can safely accommodate a loaded tipper, and keep someone available at the site to direct the driver to the exact offloading spot.</p>
+              <p>Make sure overhead wires, gate widths, and ground firmness can safely accommodate the truck size you ordered, and keep someone available at the site to direct the driver to the exact offloading spot.</p>
             </div>
           </details>
         </div>
@@ -957,6 +1155,10 @@
             <a href="mailto:Ukeglobalconcpt@gmail.com" class="cta-email-link">Ukeglobalconcpt@gmail.com</a>
             <button type="button" class="copy-chip" data-copy-email id="copy-email-footer">Copy</button>
           </p>
+          <div class="app-install-banner">
+            <span>Save The Jeffrey Hub to your phone screen (free)</span>
+            <button type="button" class="copy-chip" data-install-app id="footer-install-btn">Install App</button>
+          </div>
         </div>
 
         <div class="cta-contact-box">
@@ -987,10 +1189,11 @@
     <div class="container footer-inner">
       <div>
         <span class="footer-brand">The Jeffrey Hub</span> &mdash; Ebonyi State &bull; Supplying Ebonyi, Enugu &amp; Anambra &bull;
-        <span class="tabular">&copy; 2026</span>
+        <span class="tabular">&copy; 2027</span>
       </div>
       <div class="footer-links">
         <a href="#aggregates">Prices</a>
+        <a href="#trucks">Trucks</a>
         <a href="#gallery">Gallery</a>
         <a href="#calculator">Estimator</a>
         <a href="mailto:Ukeglobalconcpt@gmail.com">Email</a>
@@ -1024,6 +1227,19 @@
       </figcaption>
     </figure>
     <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next photo">&rsaquo;</button>
+  </div>
+
+  <!-- Install App Guide Modal (fallback for iPhone / browsers without native prompt) -->
+  <div class="install-modal" id="install-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Install The Jeffrey Hub app">
+    <div class="install-card">
+      <h3>Install The Jeffrey Hub App</h3>
+      <p>Add our logo straight to your phone screen for fast, one-click ordering — completely free, no app store needed.</p>
+      <ol class="install-steps">
+        <li><strong>Android (Chrome):</strong> Tap the <strong>3 dots (&vellip;)</strong> at the top right, then tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+        <li><strong>iPhone (Safari):</strong> Tap the <strong>Share</strong> button at the bottom, then tap <strong>Add to Home Screen</strong>.</li>
+      </ol>
+      <button type="button" class="btn btn-dark btn-full" id="install-modal-close">Got it</button>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

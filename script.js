@@ -23,9 +23,9 @@ const PRICE_PER_TON = {
 
 const LOAD_TONS = {
   "10 Tons Tipper": 10,
-  "15 Tons Tipper": 15,
   "20 Tons Tipper": 20,
   "30 Tons Tipper": 30,
+  "40 Tons Trailer": 40,
   "Multiple Trips": 0,
 };
 
@@ -180,14 +180,14 @@ function formatNaira(amount) {
 
   function recommendLoad(tons) {
     if (tons <= 0) return { label: "10 Tons Tipper", text: "Enter your site dimensions for load & price." };
-    if (tons <= 10.5) return { label: "10 Tons Tipper", text: "Recommended load: <strong>1 × 10-ton tipper</strong>" };
-    if (tons <= 15.5) return { label: "15 Tons Tipper", text: "Recommended load: <strong>1 × 15-ton tipper</strong>" };
-    if (tons <= 21) return { label: "20 Tons Tipper", text: "Recommended load: <strong>1 × 20-ton tipper</strong>" };
-    if (tons <= 31) return { label: "30 Tons Tipper", text: "Recommended load: <strong>1 × 30-ton tipper</strong>" };
-    const trips = Math.ceil(tons / 30);
+    if (tons <= 10.5) return { label: "10 Tons Tipper", text: "Recommended truck: <strong>1 × 10-ton tipper (6-tyre)</strong>" };
+    if (tons <= 21) return { label: "20 Tons Tipper", text: "Recommended truck: <strong>1 × 20-ton tipper (10-tyre)</strong>" };
+    if (tons <= 31) return { label: "30 Tons Tipper", text: "Recommended truck: <strong>1 × 30-ton tipper (12-tyre)</strong>" };
+    if (tons <= 41) return { label: "40 Tons Trailer", text: "Recommended truck: <strong>1 × 40-ton trailer (articulated)</strong>" };
+    const trips = Math.ceil(tons / 40);
     return {
       label: "Multiple Trips",
-      text: `Recommended load: <strong>${trips} × 30-ton tipper trips</strong>`,
+      text: `Recommended load: <strong>${trips} × 40-ton trailer trips</strong>`,
     };
   }
 
@@ -384,4 +384,86 @@ function formatNaira(amount) {
     if (e.key === "ArrowLeft") showLightbox(activeIndex - 1);
     if (e.key === "ArrowRight") showLightbox(activeIndex + 1);
   });
+
+  // Select Truck Size buttons (10t, 20t, 30t, 40t) -> pre-fill order form & scroll
+  document.querySelectorAll("[data-select-load]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetLoad = btn.dataset.selectLoad;
+      if (loadSelect && targetLoad) {
+        loadSelect.value = targetLoad;
+        updateOrderSubtotal();
+      }
+      const calcSection = document.getElementById("calculator");
+      if (calcSection) calcSection.scrollIntoView({ behavior: "smooth" });
+      showToast(`Selected ${targetLoad}`);
+    });
+  });
+
+  // Progressive Web App (Installable Phone App) support
+  let deferredInstallPrompt = null;
+  const installBtns = document.querySelectorAll("[data-install-app]");
+  const installModal = document.getElementById("install-modal");
+  const installModalClose = document.getElementById("install-modal-close");
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    installBtns.forEach((b) => b.removeAttribute("hidden"));
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    installBtns.forEach((b) => {
+      b.textContent = "App Installed";
+      b.disabled = true;
+    });
+    showToast("The Jeffrey Hub installed on your phone!");
+  });
+
+  function openInstallModal() {
+    if (!installModal) return;
+    installModal.classList.add("open");
+    installModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeInstallModal() {
+    if (!installModal) return;
+    installModal.classList.remove("open");
+    installModal.setAttribute("aria-hidden", "true");
+  }
+
+  installBtns.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          showToast("Installing The Jeffrey Hub app...");
+        }
+        deferredInstallPrompt = null;
+      } else {
+        openInstallModal();
+      }
+    });
+  });
+
+  if (installModalClose) installModalClose.addEventListener("click", closeInstallModal);
+  if (installModal) {
+    installModal.addEventListener("click", (e) => {
+      if (e.target === installModal) closeInstallModal();
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && installModal && installModal.classList.contains("open")) {
+      closeInstallModal();
+    }
+  });
+
+  // Register Service Worker for offline shell & faster repeat mobile loads
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 })();

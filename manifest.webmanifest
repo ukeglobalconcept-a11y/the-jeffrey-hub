@@ -1,0 +1,33 @@
+{
+  "name": "The Jeffrey Hub — Granite Chippings",
+  "short_name": "Jeffrey Hub",
+  "description": "Order granite chippings, stone dust & hardcore in 10, 20, 30 & 40-ton tipper loads across Ebonyi, Enugu & Anambra States.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f4ef",
+  "theme_color": "#16181c",
+  "lang": "en-NG",
+  "categories": ["business", "shopping"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

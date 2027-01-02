@@ -1337,6 +1337,215 @@ textarea {
 }
 
 /* ==========================================================
+   Truck Sizes & Load Capacity Showcase (10, 20, 30, 40 Tons)
+   ========================================================== */
+.truck-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.truck-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.truck-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.truck-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-alt);
+  cursor: zoom-in;
+  border: 0;
+  padding: 0;
+  display: block;
+  width: 100%;
+}
+
+.truck-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  transition: transform 0.35s ease;
+}
+
+.truck-card:hover .truck-media img {
+  transform: scale(1.03);
+}
+
+.truck-ton-badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  background: var(--basalt);
+  color: #fbbf24;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.truck-axle-tag {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: rgba(22, 24, 28, 0.84);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 4px;
+}
+
+.truck-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.truck-title {
+  margin: 0;
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.truck-sub {
+  margin: 4px 0 12px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.truck-cost-list {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.truck-cost-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.truck-cost-row span {
+  color: var(--ink-secondary);
+}
+
+.truck-cost-row strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.truck-footer {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.truck-note {
+  margin: 18px 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* Install App button & modal */
+.btn-install {
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+}
+
+.btn-install:hover {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.install-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  background: rgba(12, 14, 18, 0.72);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.install-modal.open {
+  display: flex;
+}
+
+.install-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 26px 24px 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.install-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.install-card p {
+  margin: 0 0 14px;
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+}
+
+.install-steps {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  font-size: 0.92rem;
+  color: var(--ink);
+  display: grid;
+  gap: 8px;
+}
+
+.app-install-banner {
+  margin-top: 16px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ==========================================================
    Real Quarry & Fleet Gallery + Lightbox
    ========================================================== */
 .gallery-grid {
@@ -1554,7 +1763,8 @@ textarea {
 }
 
 @media (max-width: 640px) {
-  .product-grid {
+  .product-grid,
+  .truck-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
